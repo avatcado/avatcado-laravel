@@ -1,5 +1,7 @@
 # Avatcado for Laravel
 
+<img src="https://www.avatcado.com/logo-512.png" width="64" height="64" alt="" />
+
 [![CI](https://github.com/avatcado/avatcado-laravel/actions/workflows/ci.yml/badge.svg)](https://github.com/avatcado/avatcado-laravel/actions/workflows/ci.yml)
 ![Laravel](https://img.shields.io/badge/Laravel-12%20%7C%2013-FF2D20)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
