@@ -1,0 +1,64 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Laravel ${{ matrix.series }} on PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { series: "12", php: "8.3" }
+          - { series: "12", php: "8.4" }
+          - { series: "12", php: "8.5" }
+          - { series: "13", php: "8.3" }
+          - { series: "13", php: "8.4" }
+          - { series: "13", php: "8.5" }
+          - { series: "13", php: "8.6" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer:v2
+          extensions: curl, dom, mbstring, xml, xmlwriter, zip
+          coverage: none
+      - name: Test the integration and its Composer archive
+        env:
+          AVATCADO_PHP_REVISION: ${{ vars.AVATCADO_PHP_REVISION }}
+          SERIES: ${{ matrix.series }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/checks" "$RUNNER_TEMP/dist"
+          TMPDIR="$RUNNER_TEMP/checks" sh scripts/check.sh "$SERIES"
+          cp "$RUNNER_TEMP"/checks/avatcado-laravel.*/avatcado-laravel-0.1.0.zip "$RUNNER_TEMP/dist/"
+      - name: Identify the verified composer distribution
+        if: matrix.series == '13' && matrix.php == '8.5'
+        id: composer
+        shell: bash
+        run: |
+          set -euo pipefail
+          files=("$RUNNER_TEMP"/dist/*.zip)
+          [[ ${#files[@]} == 1 && -f "${files[0]}" && ! -L "${files[0]}" ]]
+          file="${files[0]}"
+          name=$(basename "$file")
+          [[ "$name" =~ ^[a-z0-9.-]+$ ]]
+          echo "file=$name" >> "$GITHUB_OUTPUT"
+          echo "digest=$(sha256sum "$file" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: matrix.series == '13' && matrix.php == '8.5'
+        with:
+          name: candidate-${{ github.sha }}-${{ steps.composer.outputs.digest }}-${{ steps.composer.outputs.file }}
+          path: ${{ runner.temp }}/dist/${{ steps.composer.outputs.file }}
+          if-no-files-found: error
+          retention-days: 7
