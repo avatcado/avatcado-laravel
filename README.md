@@ -8,7 +8,7 @@
 
 Check VAT, GST and EORI formats inside a Laravel form without credentials. Opt into registration checks when a workflow needs them. Use the same [PHP SDK](https://github.com/avatcado/avatcado-php) client for batch validation, rates, asynchronous jobs and signed callbacks.
 
-**Release status** · The first Packagist release is in preparation. To try the checkout with a verified PHP SDK archive, follow [the development instructions](CONTRIBUTING.md). Once the packages are available, install with `composer require avatcado/laravel:^0.1`.
+Run `composer require 'avatcado/laravel:^0.1'` in your Laravel application. To use a local SDK archive, follow [the development instructions](CONTRIBUTING.md).
 
 | Laravel | Tested PHP versions | PHP SDK |
 | --- | --- | --- |
