@@ -1,0 +1,89 @@
+{
+    "name": "avatcado/laravel",
+    "description": "Official Avatcado integration for Laravel with offline VAT, GST and EORI validation and opt-in registration checks",
+    "type": "library",
+    "keywords": [
+        "avatcado",
+        "laravel",
+        "vat",
+        "gst",
+        "eori",
+        "validation"
+    ],
+    "homepage": "https://www.avatcado.com",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Remco de Jongh",
+            "role": "Maintainer"
+        }
+    ],
+    "support": {
+        "docs": "https://docs.avatcado.com",
+        "source": "https://github.com/avatcado/avatcado-laravel",
+        "issues": "https://github.com/avatcado/avatcado-laravel/issues"
+    },
+    "require": {
+        "php": "^8.3",
+        "avatcado/avatcado": "^0.1.0",
+        "illuminate/contracts": "^12.0 || ^13.0",
+        "illuminate/support": "^12.0 || ^13.0",
+        "illuminate/validation": "^12.0 || ^13.0"
+    },
+    "require-dev": {
+        "ext-zip": "*",
+        "laravel/framework": "^12.0 || ^13.0",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^12.5",
+        "squizlabs/php_codesniffer": "^4.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Avatcado\\Laravel\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Avatcado\\Laravel\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Avatcado\\Laravel\\AvatcadoServiceProvider"
+            ],
+            "aliases": {
+                "Avatcado": "Avatcado\\Laravel\\Facades\\Avatcado"
+            }
+        }
+    },
+    "config": {
+        "allow-plugins": false,
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse --no-progress",
+        "lint": "phpcs --standard=PSR12 src tests examples scripts config lang",
+        "check": [
+            "@test",
+            "@analyse",
+            "@lint"
+        ]
+    },
+    "archive": {
+        "exclude": [
+            "/.git*",
+            "/.php*",
+            "/vendor",
+            "/build",
+            "/var",
+            "/composer.lock",
+            "/composer.test.*",
+            "/tests",
+            "/scripts",
+            "/phpstan.neon",
+            "/phpunit.xml"
+        ]
+    }
+}
